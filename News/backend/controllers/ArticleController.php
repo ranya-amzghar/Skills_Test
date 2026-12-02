@@ -2,26 +2,22 @@
 
 require_once dirname(__DIR__) . '/services/ArticleService.php';
 
-class ArticleController
-{
+class ArticleController{
     private ArticleService $service;
 
-    public function __construct()
-    {
+    public function __construct(){
         $this->service = new ArticleService();
     }
 
     // GET /articles
-    public function index(): void
-    {
+    public function index(): void{
         echo json_encode(
             $this->service->listerArticles()
         );
     }
 
     // GET /articles/{id}
-    public function show(int $id): void
-    {
+    public function show(int $id): void{
         $article = $this->service->obtenirArticle($id);
 
         if ($article === false) {
@@ -37,8 +33,7 @@ class ArticleController
     }
 
     // POST /articles
-    public function store(): void
-    {
+    public function store(): void{
         $input = json_decode(
             file_get_contents('php://input'),
             true

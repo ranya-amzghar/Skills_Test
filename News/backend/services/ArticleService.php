@@ -3,30 +3,25 @@
 require_once __DIR__ . '/BaseService.php';
 require_once dirname(__DIR__) . '/models/Article.php';
 
-class ArticleService extends BaseService
-{
+class ArticleService extends BaseService{
     private Article $article;
 
-    public function __construct()
-    {
+    public function __construct(){
         $this->article = new Article();
     }
 
     // LIST ARTICLES
-    public function listerArticles(): array
-    {
+    public function listerArticles(): array{
         return $this->article->afficherTous();
     }
 
     // GET ARTICLE
-    public function obtenirArticle(int $id): array|false
-    {
+    public function obtenirArticle(int $id): array|false{
         return $this->article->afficherParId($id);
     }
 
     // ADD ARTICLE
-    public function ajouterArticle(array $input): array
-    {
+    public function ajouterArticle(array $input): array{
         $titre = trim($input['titre'] ?? '');
         $contenu = trim($input['contenu'] ?? '');
         $sectionId = filter_var(
@@ -34,10 +29,7 @@ class ArticleService extends BaseService
             FILTER_VALIDATE_INT
         );
 
-        $this->validateRequired([
-            $titre,
-            $contenu
-        ]);
+        $this->validateRequired([$titre,$contenu]);
 
         if ($sectionId === false || $sectionId === null || $sectionId < 1) {
             throw new InvalidArgumentException(

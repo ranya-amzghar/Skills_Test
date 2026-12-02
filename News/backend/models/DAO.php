@@ -2,18 +2,15 @@
 
 require_once dirname(__DIR__) . '/config/config.php';
 
-class DAO
-{
+class DAO{
     protected PDO $db;
 
-    public function __construct(?PDO $db = null)
-    {
+    public function __construct(?PDO $db = null){
         $this->db = $db ?? Database::getConnection();
     }
 
     // GET ALL RECORDS
-    public function findAll(string $table): array
-    {
+    public function findAll(string $table): array{
         $sql = "SELECT * FROM $table ORDER BY id ASC";
 
         return $this->db
@@ -22,8 +19,7 @@ class DAO
     }
 
     // FIND ONE RECORD
-    public function findById(string $table, int $id): array|false
-    {
+    public function findById(string $table, int $id): array|false{
         $stmt = $this->db->prepare(
             "SELECT * FROM $table WHERE id = ?"
         );
@@ -34,8 +30,7 @@ class DAO
     }
 
     // INSERT RECORD
-    public function insert(string $sql, array $data): bool
-    {
+    public function insert(string $sql, array $data): bool{
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute($data);

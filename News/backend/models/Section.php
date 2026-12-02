@@ -2,17 +2,14 @@
 
 require_once __DIR__ . '/DAO.php';
 
-class Section extends DAO
-{
+class Section extends DAO{
     // GET ALL SECTIONS
-    public function afficherTous(): array
-    {
+    public function afficherTous(): array{
         return $this->findAll('sections');
     }
 
     // GET SECTION BY ID
-    public function afficherParId(int $id): array|false
-    {
+    public function afficherParId(int $id): array|false{
         return $this->findById('sections', $id);
     }
 
@@ -24,9 +21,7 @@ class Section extends DAO
         string $icone
     ): bool {
 
-        $sql = "INSERT INTO sections
-                (nom, description, couleur, icone)
-                VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO sections(nom, description, couleur, icone) VALUES (?, ?, ?, ?)";
 
         return $this->insert($sql, [
             $nom,

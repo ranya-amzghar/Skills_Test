@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
 
     function ajouterSection(){
-        fetch(API)
+        fetch(`${API}/sections`)
             .then(reponse => reponse.json())
             .then(section => {
                 table.innerHTML = "";
@@ -66,7 +66,7 @@ form.addEventListener('submit', (event) => {
     setLoading(true);
 
     let section = {nom: nom.value, description: description.value, couleur: couleur.value, icone: icone.value};
-    fetch(API, {
+    fetch(`${API}/sections`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(section)

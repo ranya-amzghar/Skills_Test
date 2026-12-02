@@ -2,26 +2,22 @@
 
 require_once dirname(__DIR__) . '/services/SectionService.php';
 
-class SectionController
-{
+class SectionController{
     private SectionService $service;
 
-    public function __construct()
-    {
+    public function __construct(){
         $this->service = new SectionService();
     }
 
     // GET /sections
-    public function index(): void
-    {
+    public function index(): void{
         echo json_encode(
             $this->service->listerSections()
         );
     }
 
     // GET /sections/{id}
-    public function show(int $id): void
-    {
+    public function show(int $id): void{
         $section = $this->service->obtenirSection($id);
 
         if ($section === false) {
@@ -37,8 +33,7 @@ class SectionController
     }
 
     // POST /sections
-    public function store(): void
-    {
+    public function store(): void{
         $input = json_decode(
             file_get_contents('php://input'),
             true
